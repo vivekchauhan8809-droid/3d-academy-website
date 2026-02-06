@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Academy - Your First Step Towards IIT, NIT & Medical College Success</title>
+    <meta name="description"
+        content="3D Academy - 23+ years of expert JEE & NEET coaching. Dedicated permanent faculty, schooling + foundation + practicals under one roof. Personal attention & mentorship.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================== CSS RESET & BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Professional Color Palette */
+            --primary-navy: #0A2463;
+            --primary-blue: #1E3A8A;
+            --accent-orange: #FB923C;
+            --accent-green: #10B981;
+            --dark: #0F172A;
+            --light-gray: #F8FAFC;
+            --white: #FFFFFF;
+            --text-gray: #475569;
+            --border-gray: #E2E8F0;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ==================== TYPOGRAPHY ==================== */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-navy);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        h4 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-gray);
+            font-size: 1.05rem;
+        }
+
+        /* ==================== HEADER & NAVIGATION ==================== */
+        .top-bar {
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+
+        .top-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .contact-info a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-orange);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem var(--spacing-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-navy);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 36, 99, 0.95) 0%, rgba(30, 58, 138, 0.9) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%230A2463" width="1200" height="600"/><g fill-opacity="0.1"><circle fill="%23fff" cx="200" cy="100" r="80"/><circle fill="%23fff" cx="800" cy="400" r="120"/><circle fill="%23fff" cx="1000" cy="200" r="60"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            color: var(--white);
+            padding: var(--spacing-xl) var(--spacing-sm);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-text .highlight {
+            color: var(--accent-orange);
+            display: block;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-orange);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-navy);
+        }
+
+        /* ==================== ENQUIRY FORM (HERO SIDE) ==================== */
+        .enquiry-form-container {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            animation: fadeInRight 0.8s ease-out;
+            border: 1px solid var(--border-gray);
+        }
+
+        .glass-form {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .enquiry-form-container h3 {
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .enquiry-form-container p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.1);
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .form-submit:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-gray);
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        .trust-badge i {
+            color: var(--accent-green);
+        }
+
+        /* ==================== ACHIEVEMENTS SECTION ==================== */
+        .achievements {
+            padding: var(--spacing-xl) var(--spacing-sm);
+            background: var(--light-gray);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-subtitle {
+            color: var(--accent-orange);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .achievement-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-orange);
+            background: var(--white);
+        }
+
+        .achievement-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-orange), #fb7185);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .achievement-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-label {
+            color: var(--text-gray);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* ==================== TOPPERS SHOWCASE ==================== */
+        .toppers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .topper-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .topper-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-green);
+        }
+
+        .topper-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .topper-info {
+            padding: 1.5rem;
+        }
+
+        .topper-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .topper-rank {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .topper-exam {
+            background: var(--light-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+        }
+
+        /* ==================== COURSES SECTION ==================== */
+        .courses {
+            padding: var(--spacing-xl) var(--spacing-sm);
+            background: var(--white);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 2px solid var(--border-gray);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-orange);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .course-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-target {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .course-body {
+            padding: 2rem;
+        }
+
+        .course-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        .course-features li:last-child {
+            border-bottom: none;
+        }
+
+        .course-features i {
+            color: var(--accent-green);
+            font-size: 1.1rem;
+        }
+
+        .course-cta {
+            width: 100%;
+            background: var(--accent-orange);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .course-cta:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        /* ==================== WHY CHOOSE US ==================== */
+        .why-choose {
+            padding: var(--spacing-xl) var(--spacing-sm);
+            background: var(--light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-orange), #fb7185);
+            color: var(--white);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* ==================== FACULTY SECTION ==================== */
+        .faculty {
+            padding: var(--spacing-xl) var(--spacing-sm);
+            background: var(--white);
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .faculty-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-orange);
+        }
+
+        .faculty-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 5rem;
+        }
+
+        .faculty-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .faculty-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .faculty-subject {
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .faculty-qualification {
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .faculty-experience {
+            background: var(--light-gray);
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--primary-navy);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials {
+            padding: var(--spacing-xl) var(--spacing-sm);
+            background: var(--light-gray);
+        }
+
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            display: none;
+        }
+
+        .testimonial-card.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .testimonial-quote {
+            font-size: 1.25rem;
+            color: var(--dark);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-orange), #fb7185);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .author-info h4 {
+            color: var(--primary-navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .testimonial-dot.active {
+            background: var(--accent-orange);
+            width: 32px;
+            border-radius: 6px;
+        }
+
+        /* ==================== CTA BANNER ==================== */
+        .cta-banner {
+            padding: var(--spacing-xl) var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid2" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid2)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .cta-banner-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-banner h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .contact {
+            padding: var(--spacing-xl) var(--spacing-sm);
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: start;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-orange);
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            margin: 0;
+        }
+
+        .contact-details a {
+            color: var(--accent-orange);
+            text-decoration: none;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: var(--spacing-lg) var(--spacing-sm) var(--spacing-md);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ==================== WHATSAPP BUTTON ==================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: var(--shadow-xl);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            :root {
+                --spacing-lg: 2rem;
+                --spacing-xl: 3rem;
+            }
+
+            .top-bar-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            /* hide top bar on small screens to save vertical space */
+            .top-bar {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--white);
+                padding: 2.5rem 1.5rem;
+                justify-content: center;
+                align-items: center;
+                z-index: 2000;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 0.875rem 1.5rem;
+            }
+
+            /* Make top enquiry form full-width and prominent on mobile */
+            .enquiry-top .enquiry-form-container {
+                max-width: 100%;
+                padding: 1.5rem;
+                margin: 0 auto;
+                border-radius: 12px;
+            }
+
+            /* Optimize hero for mobile */
+            .hero {
+                min-height: auto;
+                padding: var(--spacing-xl) var(--spacing-sm);
+            }
+
+            .hero-text h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero-text p {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            /* Achievement grid optimization */
+            .achievement-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1rem !important;
+            }
+
+            .achievement-card {
+                padding: 1.5rem 1rem;
+            }
+
+            /* Faculty showcase optimization */
+            .faculty-showcase {
+                grid-template-columns: 1fr !important;
+                gap: 2rem !important;
+            }
+
+            .faculty-intro h3 {
+                font-size: 1.5rem;
+            }
+
+            /* Poster layout on mobile */
+            .posters-grid {
+                grid-template-columns: 1fr !important;
+                gap: 2rem !important;
+            }
+
+            /* Horizontal scroll for course cards on mobile to save height */
+            .courses-grid {
+                display: flex !important;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+                scroll-snap-type: x mandatory;
+                gap: 1.25rem;
+                margin: 0 -1rem;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .course-card {
+                min-width: 280px;
+                scroll-snap-align: start;
+            }
+
+            /* Floating quick-enquire becomes full-width on small screens */
+            .floating-enquire {
+                display: none;
+                /* Hide to reduce clutter, WhatsApp is enough */
+            }
+
+            /* Mobile optimizations for posters */
+            .team-poster-container {
+                padding: 0 1rem 1.5rem !important;
+                margin: 1rem auto 0 !important;
+            }
+
+            .posters-container {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+            }
+
+            .result-poster-card {
+                padding-bottom: 1.5rem !important;
+            }
+        }
+
+        /* mobile nav active state: larger tappable links */
+        .nav-links.active li a {
+            font-size: 1.25rem;
+            padding: 0.75rem 1rem;
+            display: block;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* compact header for mobile */
+        header nav {
+            padding: 0.5rem 1rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+        }
+
+        /* achievement small tweaks */
+        .achievement-card {
+            padding: 1rem;
+        }
+
+        .achievement-number {
+            font-size: 1.6rem;
+        }
+
+        /* topper image responsive fallback */
+        .topper-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Floating quick enquiry button */
+        .floating-enquire {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--accent-orange);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-xl);
+            z-index: 1001;
+            cursor: pointer;
+        }
+
+        /* ==================== SUCCESS MESSAGE ==================== */
+        .success-message {
+            background: var(--accent-green);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .success-message.show {
+            display: flex;
+            animation: fadeInUp 0.5s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="contact-info">
+                <a href="tel:+919828584222"><i class="fas fa-phone"></i> +91 98285 84222</a>
+                <a href="mailto:3dscienceacademy2022@gmail.com"><i class="fas fa-envelope"></i>
+                    3dscienceacademy2022@gmail.com</a>
+            </div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/19CziPozWo/" aria-label="Facebook"><i
+                        class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/3dclassesdausa?igsh=MTFuN28wMGN2czVycg==" aria-label="Instagram"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                3D <span>Academy</span>
+            </a>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#faculty">Faculty</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Lead Your Way to
+                    <span class="highlight">IIT-JEE & NEET Success</span>
+                </h1>
+                <p>Empowering Dausa's aspirants for over 23 years with a unique integrated schooling model, permanent
+                    expert faculty, and personalized mentorship.</p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">23+</span>
+                        <span class="stat-label">Years of Expert Leadership</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2500+</span>
+                        <span class="stat-label">Total Selections</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">#1</span>
+                        <span class="stat-label">Coaching in Dausa</span>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('contact')">
+                        <i class="fas fa-phone-alt"></i> Get a Call Back
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('courses')">
+                        <i class="fas fa-info-circle"></i> Explore Courses
+                    </button>
+                </div>
+            </div>
+
+            <!-- Glassmorphism Enquiry Form -->
+            <div class="enquiry-form-container glass-form">
+                <h3>Admission Open 2025-26</h3>
+                <p>Reserve your seat at Dausa's most trusted coaching institute.</p>
+                <div class="success-message" id="heroSuccessMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Thank you! We'll contact you shortly.</span>
+                </div>
+
+                <form id="heroEnquiryForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="studentNameHero">Student Name *</label>
+                        <input type="text" id="studentNameHero" name="studentName" required
+                            placeholder="Enter student's full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneHero">Phone Number *</label>
+                        <input type="tel" id="phoneHero" name="phone" required pattern="[0-9]{10}"
+                            placeholder="10-digit mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classHero">Current Class *</label>
+                        <select id="classHero" name="class" required>
+                            <option value="">Select Class</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                            <option value="dropper">Dropper</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examHero">Target Exam *</label>
+                        <select id="examHero" name="exam" required>
+                            <option value="">Select Exam</option>
+                            <option value="jee">IIT-JEE</option>
+                            <option value="neet">NEET UG</option>
+                            <option value="foundation">Foundation/Olympiads</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="form-submit">
+                        <i class="fas fa-paper-plane"></i> Request Counseling
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements" id="achievements">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Our Track Record</p>
+                <h2>Proven Excellence Year After Year</h2>
+            </div>
+
+            <div class="achievement-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <span class="achievement-number">23+</span>
+                    <p class="achievement-label">Years of Direct Leadership</p>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <span class="achievement-number">2500+</span>
+                    <p class="achievement-label">Successful Career Selections</p>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <span class="achievement-number">#1</span>
+                    <p class="achievement-label">District Selection Record</p>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="achievement-number">95%</span>
+                    <p class="achievement-label">Parent Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Showcase -->
+    <section class="results-posters" id="results" style="padding: var(--spacing-xl) 0; background: var(--light-gray);">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Real Results</p>
+                <h2>Defining Success in Dausa</h2>
+            </div>
+
+            <div class="posters-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; margin-top: 2rem;">
+                <div class="poster-card"
+                    style="background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); transition: transform 0.3s; border: 1px solid var(--border-gray);">
+                    <div
+                        style="padding: 1.5rem; background: var(--primary-navy); color: var(--white); text-align: center;">
+                        <h3 style="color: var(--white); margin: 0; font-size: 1.25rem;">JEE Main 2025 Achievements</h3>
+                    </div>
+                    <img src="images/poster_results_2025.png" alt="3D Academy 2025 Results"
+                        style="width: 100%; display: block;">
+                    <div style="padding: 1.5rem; text-align: center;">
+                        <button class="btn btn-primary" onclick="scrollToSection('contact')">Enroll for Next
+                            Batch</button>
+                    </div>
+                </div>
+
+                <div class="poster-card"
+                    style="background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); transition: transform 0.3s; border: 1px solid var(--border-gray);">
+                    <div
+                        style="padding: 1.5rem; background: var(--primary-navy); color: var(--white); text-align: center;">
+                        <h3 style="color: var(--white); margin: 0; font-size: 1.25rem;">2024 Selection Highlights</h3>
+                    </div>
+                    <img src="images/poster_results_2024.png" alt="3D Academy 2024 Results"
+                        style="width: 100%; display: block;">
+                    <div style="padding: 1.5rem; text-align: center;">
+                        <button class="btn btn-primary" onclick="scrollToSection('contact')">Be the Next Success
+                            Story</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Our Programs</p>
+                <h2>Comprehensive Courses for Every Aspirant</h2>
+            </div>
+
+            <div class="courses-grid">
+                <!-- JEE Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-icon">🎯</div>
+                        <h3 class="course-title">JEE Main & Advanced</h3>
+                        <p class="course-target">For Class 11, 12 & Droppers</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Complete PCM Coverage</li>
+                            <li><i class="fas fa-check-circle"></i> 2-Year Integrated Program</li>
+                            <li><i class="fas fa-check-circle"></i> Weekly Mock Tests</li>
+                            <li><i class="fas fa-check-circle"></i> Study Material Included</li>
+                            <li><i class="fas fa-check-circle"></i> Doubt Clearing Sessions</li>
+                            <li><i class="fas fa-check-circle"></i> Performance Analysis</li>
+                        </ul>
+                        <button class="course-cta" onclick="scrollToSection('contact')">Enquire Now</button>
+                    </div>
+                </div>
+
+                <!-- NEET Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-icon">🏥</div>
+                        <h3 class="course-title">NEET UG</h3>
+                        <p class="course-target">For Class 11, 12 & Droppers</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Complete PCB Coverage</li>
+                            <li><i class="fas fa-check-circle"></i> 2-Year Integrated Program</li>
+                            <li><i class="fas fa-check-circle"></i> NEET Pattern Tests</li>
+                            <li><i class="fas fa-check-circle"></i> NCERT Focus Approach</li>
+                            <li><i class="fas fa-check-circle"></i> Biology Practical Labs</li>
+                            <li><i class="fas fa-check-circle"></i> Regular Assessments</li>
+                        </ul>
+                        <button class="course-cta" onclick="scrollToSection('contact')">Enquire Now</button>
+                    </div>
+                </div>
+
+                <!-- Foundation Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-icon">📚</div>
+                        <h3 class="course-title">Foundation Program</h3>
+                        <p class="course-target">For Class 8, 9 & 10</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Strong Concept Building</li>
+                            <li><i class="fas fa-check-circle"></i> School + Competition Prep</li>
+                            <li><i class="fas fa-check-circle"></i> Olympiad Training</li>
+                            <li><i class="fas fa-check-circle"></i> Early JEE/NEET Exposure</li>
+                            <li><i class="fas fa-check-circle"></i> Interactive Learning</li>
+                            <li><i class="fas fa-check-circle"></i> Parent-Teacher Meetings</li>
+                        </ul>
+                        <button class="course-cta" onclick="scrollToSection('contact')">Enquire Now</button>
+                    </div>
+                </div>
+
+                <!-- Dropper Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-icon">🚀</div>
+                        <h3 class="course-title">Dropper Batch</h3>
+                        <p class="course-target">For Repeaters & Gap Year Students</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Intensive 1-Year Program</li>
+                            <li><i class="fas fa-check-circle"></i> Complete Syllabus Revision</li>
+                            <li><i class="fas fa-check-circle"></i> Daily Practice Problems</li>
+                            <li><i class="fas fa-check-circle"></i> Personal Mentoring</li>
+                            <li><i class="fas fa-check-circle"></i> Strategy & Time Management</li>
+                            <li><i class="fas fa-check-circle"></i> Psychological Support</li>
+                        </ul>
+                        <button class="course-cta" onclick="scrollToSection('contact')">Enquire Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Why 3D Academy</p>
+                <h2>What Makes Us Different</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="feature-title">Experienced Faculty</h3>
+                    <p class="feature-description">20+ years of teaching experience with proven track record in
+                        producing top ranks.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3 class="feature-title">Personal Mentoring</h3>
+                    <p class="feature-description">Each student gets individual attention and personalized study plans
+                        for success.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Regular Tests & Analysis</h3>
+                    <p class="feature-description">Weekly tests with detailed performance analysis and improvement
+                        strategies.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Small Batch Size</h3>
+                    <p class="feature-description">Limited students per batch ensuring quality interaction and focused
+                        teaching.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3 class="feature-title">Doubt Sessions</h3>
+                    <p class="feature-description">Dedicated doubt clearing sessions after class and on weekends.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Parent Updates</h3>
+                    <p class="feature-description">Regular communication with parents about student progress and
+                        performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section class="faculty" id="faculty" style="padding: var(--spacing-xl) 0; background: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Meet Our Visionaries</p>
+                <h2>Led by Expertise, Driven by Passion</h2>
+            </div>
+
+            <div class="faculty-showcase"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem;">
+                <div class="faculty-intro">
+                    <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">Leading Dausa's Education Revolution</h3>
+                    <p style="margin-bottom: 2rem;">For over two decades, 3D Academy has been synonymous with quality
+                        engineering and medical coaching in Rajasthan. Our founders believe in a direct approach where
+                        the best minds don't just lead the office, but also lead the classrooms.</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                            <div style="color: var(--accent-orange); font-size: 1.5rem;"><i
+                                    class="fas fa-microscope"></i></div>
+                            <div>
+                                <h4 style="margin: 0;">Pramod Sharma</h4>
+                                <p style="font-weight: 600; color: var(--accent-orange); margin-bottom: 0.25rem;">Head
+                                    of Physics (23+ Years Exp)</p>
+                                <p style="font-size: 0.95rem;">Renowned for making complex concepts crystal clear
+                                    through practical examples and logic.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                            <div style="color: var(--accent-orange); font-size: 1.5rem;"><i class="fas fa-vial"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin: 0;">Shyam Sharma</h4>
+                                <p style="font-weight: 600; color: var(--accent-orange); margin-bottom: 0.25rem;">Head
+                                    of Chemistry (23+ Years Exp)</p>
+                                <p style="font-size: 0.95rem;">Expert in simplifying chemical equations and reactions
+                                    for medical and engineering competitive exams.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="faculty-visual" style="position: relative;">
+                    <div
+                        style="border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-xl); border: 2px solid var(--accent-orange);">
+                        <img src="images/poster_team.png" alt="3D Academy Direction Team"
+                            style="width: 100%; display: block;">
+                    </div>
+                    <div
+                        style="position: absolute; bottom: -20px; right: -20px; background: var(--primary-navy); color: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-lg);">
+                        <span
+                            style="font-size: 1.5rem; font-weight: 800; display: block; color: var(--accent-orange);">23+</span>
+                        <span style="font-size: 0.85rem;">Combined Years of Excellence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Student Voices</p>
+                <h2>What Our Students & Parents Say</h2>
+            </div>
+
+            <div class="testimonial-slider">
+                <div class="testimonial-card active">
+                    <p class="testimonial-quote">"The clarity with which Pramod Sir explains Physics is unmatched. It
+                        wasn't just about formulas; it was about understanding the 'why' behind everything. This
+                        foundation was key to my selection."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MS</div>
+                        <div class="author-info">
+                            <h4>Mridul Sharma</h4>
+                            <p>IIT-JEE Selected Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"3D Academy's focused offline environment in Dausa meant I didn't have
+                        to move to a different city to get quality coaching. The personal mentorship by Shyam Sir kept
+                        me on track for NEET."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AY</div>
+                        <div class="author-info">
+                            <h4>Anjali Yadav</h4>
+                            <p>NEET UG Selected Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"As parents, we were worried about finding the right guidance in Dausa.
+                        3D Academy's integrated model for schooling and coaching under one roof was exactly what we
+                        needed for our son."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RP</div>
+                        <div class="author-info">
+                            <h4>Mr. Rajendra Prasad</h4>
+                            <p>Proud Parent</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-nav">
+                <span class="testimonial-dot active" onclick="showTestimonial(0)"></span>
+                <span class="testimonial-dot" onclick="showTestimonial(1)"></span>
+                <span class="testimonial-dot" onclick="showTestimonial(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="cta-banner-content">
+            <h2>Start Your IIT / Medical Journey Today</h2>
+            <p>Join thousands of successful students who trusted 3D Academy for their dreams</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('contact')">
+                    <i class="fas fa-phone-alt"></i> Get a Call Back
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('contact')">
+                    <i class="fas fa-calendar-check"></i> Book Demo Class
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Get In Touch</p>
+                <h2>Contact Us Today</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Visit Us</h4>
+                            <p>3D Academy<br>
+                                Opp. Balaji Motors, New Mandi Road<br>
+                                Dausa, Rajasthan</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Call Us</h4>
+                            <p><a href="tel:+919828584222">+91 98285 84222</a></p>
+                            <p><a href="tel:+916376417390">+91 63764 17390</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email Us</h4>
+                            <p><a href="mailto:3dscienceacademy2022@gmail.com">3dscienceacademy2022@gmail.com</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="enquiry-form-container">
+                    <h3>Send Us a Message</h3>
+                    <p>Have questions? We're here to help!</p>
+
+                    <div class="success-message" id="contactSuccessMessage">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Thank you! We'll get back to you soon.</span>
+                    </div>
+
+                    <form id="contactForm" onsubmit="handleContactFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="contactName">Your Name *</label>
+                            <input type="text" id="contactName" name="contactName" required
+                                placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number *</label>
+                            <input type="tel" id="contactPhone" name="contactPhone" required pattern="[0-9]{10}"
+                                placeholder="10-digit mobile number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email (Optional)</label>
+                            <input type="email" id="contactEmail" name="contactEmail" placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <input type="text" id="message" name="message" placeholder="How can we help you?">
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Google Map -->
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3554.406!2d76.586!3d27.019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39730f1e8cc37889%3A0x1234567890abcdef!2sNew%20Mandi%20Road%2C%20Dausa!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>3D Academy</h3>
+                <p>Building futures through education excellence. 23+ years of experienced faculty leadership with
+                    dedicated permanent teachers. Schooling + Foundation + Practicals under one roof.</p>
+                <div class="social-links" style="margin-top: 1rem;">
+                    <a href="https://www.facebook.com/share/19CziPozWo/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/3dclassesdausa?igsh=MTFuN28wMGN2czVycg=="><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#faculty">Faculty</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Our Courses</h3>
+                <ul class="footer-links">
+                    <li><a href="#courses">JEE Main & Advanced</a></li>
+                    <li><a href="#courses">NEET UG</a></li>
+                    <li><a href="#courses">Foundation (Class 8-10)</a></li>
+                    <li><a href="#courses">Dropper Batch</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Opp. Balaji Motors, Dausa</li>
+                    <li><i class="fas fa-phone"></i> +91 98285 84222</li>
+                    <li><i class="fas fa-envelope"></i> 3dscienceacademy2022@gmail.com</li>
+                    <li><i class="fas fa-clock"></i> Mon-Sat: 8AM - 8PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 3D Academy. All Rights Reserved. | <a href="#" style="color: var(--accent-orange);">Privacy
+                    Policy</a> | <a href="#" style="color: var(--accent-orange);">Terms of Service</a></p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Developer: Vivek Chauhan</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <button class="floating-enquire" onclick="scrollToSection('home')" aria-label="Quick Enquire">
+        <i class="fas fa-envelope"></i>
+    </button>
+
+    <a href="https://wa.me/919828584222" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle (adds body class for overlay)
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+            document.body.classList.toggle('mobile-nav-open');
+        }
+
+        // Smooth Scroll
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Enquiry Form Submit Handler (works for top and hero forms)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+
+            console.log('Form Data:', data);
+
+            // Prefer a success message inside the same form/container
+            let successMessage = form.querySelector('.success-message');
+            // fallback to known IDs
+            if (!successMessage) successMessage = document.getElementById('successMessage') || document.getElementById('topSuccessMessage');
+            if (successMessage) successMessage.classList.add('show');
+
+            // Reset form
+            form.reset();
+
+            // Hide success message after 5 seconds
+            if (successMessage) {
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        // Contact Form Submit Handler
+        function handleContactFormSubmit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+
+            console.log('Contact Form Data:', data);
+
+            const successMessage = document.getElementById('contactSuccessMessage');
+            successMessage.classList.add('show');
+
+            form.reset();
+
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+
+        function showTestimonial(index) {
+            testimonialCards.forEach(card => card.classList.remove('active'));
+            testimonialDots.forEach(dot => dot.classList.remove('active'));
+
+            testimonialCards[index].classList.add('active');
+            testimonialDots[index].classList.add('active');
+            currentTestimonial = index;
+        }
+
+        // Auto-rotate testimonials every 5 seconds
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonialCards.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animations
+        document.querySelectorAll('.achievement-card, .course-card, .feature-card, .result-poster-card, .team-poster-container').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+                document.body.classList.remove('mobile-nav-open');
+            });
+        });
+    </script>
+</body>
+
+</html>

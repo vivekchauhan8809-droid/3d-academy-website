@@ -1,0 +1,19 @@
+{
+  "name": "3d-academy-website",
+  "version": "1.0.0",
+  "description": "3D Academy - JEE & NEET Coaching Institute Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "coaching",
+    "jee",
+    "neet",
+    "academy",
+    "education"
+  ],
+  "author": "Vivek Chauhan",
+  "license": "ISC"
+}
